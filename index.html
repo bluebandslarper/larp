@@ -411,6 +411,12 @@ body.detail-mode main{padding-top:max(8px,calc(env(safe-area-inset-top,0px) - 4p
 #transactiondetail .tx-tags{padding:0 15px 0 22px;gap:9px}
 #transactiondetail .tx-tags svg{width:15px;height:15px;stroke-width:2.4}
 .tx-link-big{margin-top:9px}
+
+/* extra 16px top padding to keep content clear of the iOS top-edge blur */
+header{padding-top:calc(max(10px,calc(env(safe-area-inset-top,0px) - 4px)) + 16px)!important}
+body.flow-mode main{padding-top:calc(env(safe-area-inset-top,0px) + 30px)!important}
+body.detail-mode main{padding-top:calc(max(8px,calc(env(safe-area-inset-top,0px) - 4px)) + 16px)!important}
+.np-sheet,.amt-sheet{top:calc(max(8px,calc(env(safe-area-inset-top,0px) - 4px)) + 16px)}
 </style>
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./apple-touch-icon.png">
