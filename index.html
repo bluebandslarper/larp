@@ -373,6 +373,45 @@ body.flow-mode .flow-screen{min-height:calc(100dvh - env(safe-area-inset-top,0px
 
 body.flow-mode .flow-screen .flow-primary{position:sticky;bottom:0;z-index:4;box-shadow:0 0 0 12px #000}
 @media(max-height:820px){body.flow-mode .flow-screen{gap:14px!important}}
+
+/* keep finished page transitions from leaving blurry composited layers */
+.view.active.wallet-enter-up,.view.active.wallet-enter-left,.view.active.wallet-enter-right{animation-fill-mode:backwards!important}
+.view,.view.active{will-change:auto!important;backface-visibility:visible!important}
+
+/* ===== transaction detail screen ===== */
+body.detail-mode header{display:none!important}
+body.detail-mode main{padding-top:max(8px,calc(env(safe-area-inset-top,0px) - 4px))!important}
+#transactiondetail .tx-detail-page{padding:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+#transactiondetail .tx-detail-head{width:100%;height:40px;display:flex;justify-content:space-between;align-items:flex-start;margin:0}
+.tx-roundbtn{width:40px;height:40px;padding:0;border-radius:50%;border:1px solid #4a4a4e;background:#2a2a2c;color:#fff;display:grid;place-items:center;box-shadow:0 1px 6px #0006}
+.tx-roundbtn svg{width:22px;height:22px}
+.tx-detail-avatar{width:59px;height:59px;margin-top:12px;border-radius:50%;background:#607780;color:#c2edfd;display:grid;place-items:center;font-size:31px;line-height:1;flex:none}
+.tx-detail-avatar.sm{font-size:23px}
+#transactiondetail .tx-detail-amount{margin:14px 0 0;font-size:32px;font-weight:600;line-height:40px;letter-spacing:-.3px;color:#fff}
+#transactiondetail .tx-detail-name{margin:12px 0 0;font-size:16.5px;font-weight:600;line-height:22px;color:#fff;overflow-wrap:anywhere}
+#transactiondetail .tx-detail-date{margin:1px 0 0;font-size:12px;line-height:16px;color:#98989d;letter-spacing:.2px}
+#transactiondetail .tx-category{margin:21px 0 0;height:41px;padding:0 26px;display:inline-flex;align-items:center;border-radius:21px;background:#2a2a2d;color:#b9b9be;font-size:13px;font-weight:600}
+#transactiondetail .tx-tags{margin:18px 0 0;height:36px;border:0;padding:0 20px 0 26px;display:inline-flex;align-items:center;gap:8px;background:#0b2440;color:#2f8ff7;font-size:13.5px;font-weight:500;border-radius:0 18px 18px 0;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);font-family:inherit}
+#transactiondetail .tx-tags svg{width:13px;height:13px}
+#transactiondetail .tx-detail-location{margin:10px 0 0;font-size:12px;color:#98989d}
+#transactiondetail .tx-detail-location:empty{display:none}
+#transactiondetail .tx-details-card{width:100%;box-sizing:border-box;margin:22px 0 0;padding:14px 12px;border-radius:28px;background:#1c1c1e;border:0;text-align:center}
+#transactiondetail .tx-details-card .tx-muted{font-size:12.5px;line-height:15px;color:#8e8e93;margin:0}
+#transactiondetail .tx-details-card .tx-value{font-size:12.5px;line-height:14px;color:#fff;margin:2px 0 0;font-weight:400}
+#transactiondetail .tx-details-card br{display:none}
+#transactiondetail #detailStd .tx-muted:not(:first-child){margin-top:13.6px}
+#transactiondetail .tx-details-card .tx-row{margin:0 0 13.6px}
+#transactiondetail .tx-details-card .tx-row:last-child{margin:0}
+.tx-link{border:0;background:none;padding:0;margin-top:14px;color:#3b8df5;font-size:14.5px;font-weight:600;line-height:20px;font-family:inherit}
+.tx-link-big{font-size:16.5px;line-height:22px;margin-top:16px}
+#transactiondetail #detailBrand{margin:15px 0 0;min-height:20px}
+#transactiondetail .pay-again{margin-top:22px;width:calc(100% - 30px)}
+
+.tx-detail-avatar{margin-top:16px}
+#transactiondetail .tx-category{padding:0 19px}
+#transactiondetail .tx-tags{padding:0 15px 0 22px;gap:9px}
+#transactiondetail .tx-tags svg{width:15px;height:15px;stroke-width:2.4}
+.tx-link-big{margin-top:9px}
 </style>
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./apple-touch-icon.png">
@@ -485,15 +524,15 @@ body.flow-mode .flow-screen .flow-primary{position:sticky;bottom:0;z-index:4;box
       </div>
       <div class="panel">
         <h2>Account settings</h2><p>Manage your account balance.</p>
-        <div class="field"><label for="balanceEdit">Available balance (AUD)</label><input id="balanceEdit" type="number" min="0" step="0.01"></div>
-        <div class="form-actions"><button class="primary" onclick="saveBalance()">Update balance</button></div>
+        <div class="field"><label for="balanceEdit">Available balance (AUD)</label><input id="balanceEdit" type="number" min="0" step="0.01"></div><div class="field"><label for="accountNameEdit">Account name (shown as “From”)</label><input id="accountNameEdit" type="text" maxlength="40" placeholder="Everyday"></div><div class="field"><label for="accountNumberEdit">Account number (only last 3 digits are shown)</label><input id="accountNumberEdit" type="text" maxlength="24" placeholder="000 000 374"></div>
+        <div class="form-actions"><button class="primary" onclick="saveBalance()">Save account details</button></div>
       </div>
       <div class="panel">
         <h2>Data</h2><p>Clear everything saved on this device.</p>
         <div class="form-actions"><button class="secondary" onclick="resetApp()">Reset all local data</button></div>
       </div>
     </section>
-<section class="view" id="transactiondetail"><div class="tx-detail-page"><div class="tx-detail-head"><button class="tx-detail-icon" onclick="showView(lastTxView)">‹</button></div><div class="tx-detail-amount" id="detailAmount"></div><div class="tx-detail-name" id="detailName"></div><div class="tx-detail-date" id="detailDate"></div><div class="tx-category" id="detailCategory"></div><button class="tx-tags" onclick="editTransaction(activeTxId)">＋ Add Tag</button><div class="tx-detail-location" id="detailLocation"></div><div class="tx-details-card" id="detailStd"><div class="tx-muted">From</div><div class="tx-value" id="detailCard"></div><br><div class="tx-muted">Acc:</div><div class="tx-value" id="detailFrom">**** 87 374</div><br><div class="tx-muted">Card used</div><div class="tx-value" id="detailCardUsed">**** 0031</div><br><div class="tx-muted">Transaction details</div><div class="tx-value" id="detailMemo"></div></div><div class="tx-details-card" id="detailPay" hidden></div><div class="flow-logo" id="detailBrand" hidden></div><button class="pay-again" id="payAgainBtn" hidden onclick="payAgain(activeTxId)">Pay again</button></div></section>
+<section class="view" id="transactiondetail"><div class="tx-detail-page"><div class="tx-detail-head"><button class="tx-roundbtn" aria-label="Back" onclick="showView(lastTxView)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button class="tx-roundbtn" aria-label="Share" onclick="shareTx(activeTxId)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M8.2 7.2 12 3.5l3.8 3.7"/><path d="M7.5 10.5H6.2A1.7 1.7 0 0 0 4.5 12.2v6.1a1.7 1.7 0 0 0 1.7 1.7h11.6a1.7 1.7 0 0 0 1.7-1.7v-6.1a1.7 1.7 0 0 0-1.7-1.7h-1.3"/></svg></button></div><div class="tx-detail-avatar" id="detailAvatar"></div><div class="tx-detail-amount" id="detailAmount"></div><div class="tx-detail-name" id="detailName"></div><div class="tx-detail-date" id="detailDate"></div><div class="tx-category" id="detailCategory"></div><button class="tx-tags" id="detailTagBtn" onclick="editTransaction(activeTxId)"></button><div class="tx-detail-location" id="detailLocation"></div><div class="tx-details-card" id="detailStd"><div class="tx-muted">From</div><div class="tx-value" id="detailCard"></div><div class="tx-muted">Acc:</div><div class="tx-value" id="detailFrom"></div><div class="tx-muted">Card used</div><div class="tx-value" id="detailCardUsed">**** 0031</div><div class="tx-muted">Transaction details</div><div class="tx-value" id="detailMemo"></div></div><div class="tx-details-card" id="detailPay" hidden></div><button class="tx-link" onclick="showView('support')">Something not right?</button><div class="flow-logo" id="detailBrand" hidden></div><button class="tx-link tx-link-big" id="viewContactBtn" hidden onclick="viewContact(activeTxId)">View Contact</button><button class="pay-again" id="payAgainBtn" hidden onclick="payAgain(activeTxId)">Pay again</button></div></section>
   </main>
 </div>
 <div id="txEditorRoot"></div><div class="toast" id="toast" role="status"></div><div id="txMenuRoot"></div>
@@ -533,8 +572,9 @@ function showView(id){
  });
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
  document.body.classList.toggle('flow-mode',payFlow.includes(id));
+ document.body.classList.toggle('detail-mode',id==='transactiondetail');
  if(id==='settings'){
-  document.getElementById('balanceEdit').value=Number(data.balance).toFixed(2);
+  document.getElementById('balanceEdit').value=Number(data.balance).toFixed(2);document.getElementById('accountNameEdit').value=data.accountName||'Everyday';document.getElementById('accountNumberEdit').value=data.accountNumber||'000 087 374';
  }
  const mainEl=document.querySelector("main");if(mainEl)mainEl.scrollTop=0;window.scrollTo(0,0);
  render();
@@ -572,7 +612,7 @@ function render(){document.getElementById('homeBalance').textContent=money(data.
 function uploadLogo(event){const file=event.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){showToast('Choose an image file.');return}if(file.size>3*1024*1024){showToast('Please choose an image under 3 MB.');return}const reader=new FileReader();reader.onload=()=>{pendingLogo=reader.result;document.getElementById('logoPreview').innerHTML=`<img src="${pendingLogo}" alt="Logo preview">`;showToast('Photo selected. Save changes to apply.')};reader.readAsDataURL(file)}
 function saveBranding(){const name=document.getElementById('customName').value.trim();if(!name){showToast('Enter a wallet name.');return}data.name=name;data.logo=pendingLogo;persist();render();showToast('Appearance saved.')}
 function resetLogo(){pendingLogo='';data.logo='';persist();render();showToast('Logo reset.')}
-function saveBalance(){const val=Number(document.getElementById('balanceEdit').value);if(!Number.isFinite(val)||val<0){showToast('Enter a valid balance.');return}data.balance=Math.round(val*100)/100;persist();render();showToast('Balance updated.')}
+function saveBalance(){const val=Number(document.getElementById('balanceEdit').value);if(!Number.isFinite(val)||val<0){showToast('Enter a valid balance.');return}data.balance=Math.round(val*100)/100;data.accountName=document.getElementById('accountNameEdit').value.trim()||'Everyday';data.accountNumber=document.getElementById('accountNumberEdit').value.trim()||'000 087 374';persist();render();showToast('Account details saved.')}
 function resetApp(){if(!confirm('Reset the wallet name, logo, balance and transaction history on this device?'))return;localStorage.removeItem(STORE);data=structuredClone(initial);pendingLogo='';render();showToast('Wallet reset.')}
 
 function setAccountTab(button,tab){document.querySelectorAll('.home-top button').forEach(b=>b.classList.toggle('active',b===button));document.getElementById('balanceLabelText').textContent=tab==='savings'?'Savings Funds':'Everyday Funds';document.getElementById('homeBalance').textContent=money(tab==='savings'?0:data.balance);}
@@ -582,18 +622,30 @@ function showTransactionMenu(id){const tx=data.transactions.find(t=>String(t.id)
 function closeTxMenu(event){if(event&&event.target!==event.currentTarget)return;document.getElementById('txMenuRoot').innerHTML=''}
 let activeTxId=null,lastTxView='transactions';
 function transactionTap(event,id){if(holdTriggered){holdTriggered=false;return}if(event.target.closest('button'))return;openTransactionDetail(id)}
-function openTransactionDetail(id){const tx=data.transactions.find(t=>String(t.id)===String(id));if(!tx)return;activeTxId=id;const active=document.querySelector('.view.active');if(active&&active.id!=='transactiondetail')lastTxView=active.id;const set=(key,value)=>document.getElementById(key).textContent=value;set('detailAmount',money(Math.abs(tx.amount)));set('detailName',tx.title);set('detailDate',new Date(tx.date).toLocaleString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Australia/Melbourne'})+' AEDT');set('detailCategory',tx.category||'Other');set('detailLocation',tx.location||'');set('detailCard',data.name||'Wallet');set('detailFrom','**** 87 374');set('detailCardUsed','**** 0031');set('detailMemo',tx.detail||'Wallet transaction');const tagBtn=document.querySelector('#transactiondetail .tx-tags');tagBtn.textContent=tx.tag||'＋ Add Tag';
- const info=payInfo(tx);const std=document.getElementById('detailStd'),pay=document.getElementById('detailPay'),brand=document.getElementById('detailBrand'),again=document.getElementById('payAgainBtn');
+function maskAcc(n){const d=String(n||'000087374').replace(/\D/g,'');return '***'+(d.slice(-3)||'000')}
+function fmtPayID(p){const t=String(p||'').replace(/[\s()-]/g,'');const m=t.match(/^(?:\+?61|0)(4\d{8})$/);return m?'+61-'+m[1]:String(p||'')}
+function openTransactionDetail(id){const tx=data.transactions.find(t=>String(t.id)===String(id));if(!tx)return;activeTxId=id;const active=document.querySelector('.view.active');if(active&&active.id!=='transactiondetail')lastTxView=active.id;
+ const set=(k,v)=>document.getElementById(k).textContent=v;const info=payInfo(tx);
+ const av=document.getElementById('detailAvatar');const ini=initials(info?info.name:tx.title);av.textContent=ini;av.classList.toggle('sm',ini.length>2);
+ set('detailAmount',money(Math.abs(tx.amount)));set('detailName',info?'To '+String(info.name).toUpperCase():tx.title);
+ set('detailDate',new Date(tx.date).toLocaleString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Australia/Melbourne'})+' AEDT');
+ set('detailCategory',tx.category||(info?'Payments Out':'Other'));set('detailLocation',tx.location||'');
+ set('detailCard',tx.fromAccount||data.accountName||'Everyday');set('detailFrom',maskAcc(data.accountNumber));set('detailCardUsed','**** 0031');set('detailMemo',tx.detail||'Wallet transaction');
+ document.getElementById('detailTagBtn').innerHTML=tx.tag?escapeHTML(tx.tag):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add Tag</span>';
+ const std=document.getElementById('detailStd'),pay=document.getElementById('detailPay'),brand=document.getElementById('detailBrand'),again=document.getElementById('payAgainBtn'),vc=document.getElementById('viewContactBtn');
  if(info){if(!tx.payNum){tx.payNum=randomPayNum();persist()}
-  const label=info.method==='bank'?'BSB / Account':'PayID';
-  let html='<div class="tx-row"><div class="tx-muted">From</div><div class="tx-value">'+escapeHTML(tx.fromAccount||'Everyday')+'</div><div class="tx-value" style="color:#99999f">**** 87 374</div></div>'+
-   '<div class="tx-row"><div class="tx-muted">To</div><div class="tx-value">'+escapeHTML(info.name)+'</div></div>'+
-   '<div class="tx-row"><div class="tx-muted">'+label+'</div><div class="tx-value">'+escapeHTML(info.payid||'Not provided')+'</div></div>';
-  if(info.method!=='bank')html+='<div class="tx-row"><div class="tx-muted">Appears as</div><div class="tx-value">'+escapeHTML(info.name)+' #'+escapeHTML(tx.payNum)+'</div></div>';
-  if(tx.reference)html+='<div class="tx-row"><div class="tx-muted">Reference</div><div class="tx-value">'+escapeHTML(tx.reference)+'</div></div>';
-  pay.innerHTML=html;std.hidden=true;pay.hidden=false;brand.hidden=false;again.hidden=false;renderPaymentBrand()}
- else{std.hidden=false;pay.hidden=true;brand.hidden=true;again.hidden=true}
+  const nm=escapeHTML(info.name),row=(l,v)=>'<div class="tx-row"><div class="tx-muted">'+l+'</div><div class="tx-value">'+v+'</div></div>';
+  let html='<div class="tx-row"><div class="tx-muted">From</div><div class="tx-value">'+escapeHTML(tx.fromAccount||data.accountName||'Everyday')+'</div><div class="tx-value">Acc: '+escapeHTML(maskAcc(data.accountNumber))+'</div></div>'+row('To',nm)+row(info.method==='bank'?'BSB / Account':'PayID',escapeHTML(info.method==='bank'?(info.payid||'Not provided'):(fmtPayID(info.payid)||'Not provided')));
+  if(info.method!=='bank')html+=row('Appears As','PAYMENT TO '+escapeHTML(String(info.name).toUpperCase())+' #'+escapeHTML(tx.payNum));
+  if(tx.reference)html+=row('Reference',escapeHTML(tx.reference));
+  html+=row('Payment Number',escapeHTML(tx.payNum));
+  pay.innerHTML=html}
+ std.hidden=!!info;pay.hidden=!info;brand.hidden=!info;again.hidden=!info;vc.hidden=!info;if(info)renderPaymentBrand();
  showView('transactiondetail')}
+function viewContact(id){const tx=data.transactions.find(t=>String(t.id)===String(id));const info=tx&&payInfo(tx);if(info)showToast(info.name+' · '+(fmtPayID(info.payid)||'No PayID saved'))}
+function shareTx(id){const tx=data.transactions.find(t=>String(t.id)===String(id));if(!tx)return;const info=payInfo(tx);
+ const msg=[info?'Payment to '+info.name:tx.title,money(Math.abs(tx.amount)),info&&info.payid?fmtPayID(info.payid):'',tx.payNum?'Payment number: '+tx.payNum:'',new Date(tx.date).toLocaleString('en-AU',{dateStyle:'long',timeStyle:'short',timeZone:'Australia/Melbourne'})].filter(Boolean).join('\n');
+ if(navigator.share){navigator.share({text:msg}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(msg).then(()=>showToast('Details copied.')).catch(()=>showToast('Sharing unavailable.'))}else showToast('Sharing unavailable.')}
 function randomPayNum(){return String(Math.floor(100000+Math.random()*900000))}
 function payInfo(tx){if(tx.amount>=0)return null;if(tx.payid||tx.method)return{method:tx.method||'payid',payid:tx.payid||'',name:tx.payName||tx.title};
  const first=String(tx.detail||'').split(' · ')[0].trim();
@@ -703,6 +755,8 @@ document.addEventListener('focusout',()=>{setTimeout(resetViewportScroll,60);set
 if(window.visualViewport){visualViewport.addEventListener('resize',()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))resetViewportScroll()})}
 window.addEventListener('pageshow',resetViewportScroll);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)resetViewportScroll()});
+
+document.addEventListener('animationend',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('view'))t.classList.remove('wallet-enter-up','wallet-enter-left','wallet-enter-right')});
 </script>
 <script>document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});</script></body>
 </html>
