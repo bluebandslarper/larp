@@ -417,35 +417,95 @@ header{padding-top:calc(max(10px,calc(env(safe-area-inset-top,0px) - 4px)) + 16p
 body.flow-mode main{padding-top:calc(env(safe-area-inset-top,0px) + 30px)!important}
 body.detail-mode main{padding-top:calc(max(8px,calc(env(safe-area-inset-top,0px) - 4px)) + 16px)!important}
 .np-sheet,.amt-sheet{top:calc(max(8px,calc(env(safe-area-inset-top,0px) - 4px)) + 16px)}
+
+/* ===== NEW HOME (matches reference) ===== */
+:root{--sat:env(safe-area-inset-top,0px);--hb:max(10px,calc(var(--sat) - 4px))}
+body.home-mode .app{background:linear-gradient(180deg,#316fdc 0px,#2c65c8 18px,#2659b1 37px,#1e4b93 61px,#16386e 92px,#0d254a 122px,#071a34 153px,#041223 184px,#020911 214px,#000 245px) top left/100% 250px no-repeat,#000!important}
+body.home-mode header,body.home-mode main{background:transparent!important}
+body.home-mode header{position:absolute;top:0;left:0;right:0;z-index:20;height:calc(var(--hb) + 50px);padding-top:var(--hb)!important;padding-bottom:0!important;align-items:start;background:transparent!important}
+body.home-mode.hm-scrolled header{background:linear-gradient(180deg,rgba(45,106,218,.62),rgba(28,72,144,.62))!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+body.home-mode .profile,body.home-mode .header-tool{background:rgba(6,14,34,.5)!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:none!important}
+body.home-mode header .logo{align-self:start;margin-top:calc((40px - var(--logo-size))/2)}
+body.home-mode main{padding:calc(var(--hb) + 84px) 15px calc(96px + env(safe-area-inset-bottom,0px))!important}
+#home{text-align:left}
+.hm-greet{font-size:26px;line-height:30px;font-weight:400;text-align:center;color:#fff;letter-spacing:-.2px}
+.hm-amounts{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin:11px 0 0;padding:0;border:0;background:none;color:rgba(255,255,255,.62);font:400 13px/16px inherit;font-family:inherit}
+.hm-amounts svg{width:15px;height:15px}
+.hm-h{display:flex;justify-content:space-between;align-items:center;height:20px;margin:21px 0 7px;padding:0 16px}
+.hm-h-first{margin-top:17.3px}
+.hm-h span{font-size:16.5px;line-height:20px;font-weight:600;color:#8e8e93}
+.hm-h button{border:0;background:none;padding:0;font:400 16.5px/20px inherit;font-family:inherit;color:#3b8df5}
+.hm-card{background:#1c1c1e;border-radius:26px;overflow:hidden}
+.hm-row{display:flex;align-items:center;width:100%;min-height:55px;padding:0 15px;border:0;background:none;color:#fff;font-family:inherit;text-align:left}
+.hm-row.two{min-height:65px}
+.hm-fav-row{height:64.6px}
+.hm-ic{position:relative;width:29px;height:29px;flex:none;margin-right:31px;display:flex;align-items:center;justify-content:center;align-self:center}
+.hm-body{flex:1;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #38383b}
+.hm-card>.hm-row:last-child .hm-body{border-bottom:0}
+.hm-t{min-width:0;flex:1;display:block}
+.hm-title{display:block;font-size:16px;line-height:20px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-sub{display:block;font-size:14px;line-height:20px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-amt{font-size:16px;line-height:20px;font-weight:600;white-space:nowrap;color:#fff}
+.hm-amt.hm-in{color:#4fc79c;background:rgba(48,160,110,.18);border-radius:4px;padding:2px 5px;margin-right:-5px}
+.hm-amt.hm-xin{color:#3b8df5;background:rgba(59,141,245,.15);border-radius:4px;padding:2px 5px;margin-right:-5px}
+.hm-amt.hm-xout{color:#3b8df5}
+.hm-av{width:29px;height:29px;border-radius:50%;background:#607780;color:#cdeefb;display:grid;place-items:center;font-size:12px;line-height:1}
+.hm-av.sm{font-size:10px}
+.hm-xfer{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.hm-xa,.hm-xb{position:absolute;width:29px;height:29px;border-radius:50%;background:#000;display:grid;place-items:center}
+.hm-xa{left:0;top:0}.hm-xb{right:0;bottom:0}
+.hm-viewall{display:block;width:100%;height:46px;border:0;background:none;color:#3b8df5;font:400 16.5px/46px inherit;font-family:inherit;text-align:center}
+.hm-total{margin-top:6px;height:57px;border-radius:22px;background:#1c1c1e;text-align:center;padding-top:10px}
+.hm-total-l{font-size:13px;line-height:16px;color:#8e8e93}
+.hm-total-v{margin-top:1.5px;font-size:16px;line-height:20px;font-weight:600;color:#fff}
+.hm-widgets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hm-w{position:relative;aspect-ratio:1;border:0;border-radius:26px;background:#1c1c1e;color:#fff;padding:0;font-family:inherit;text-align:center;overflow:hidden}
+.hm-wl{position:absolute;left:0;right:0;top:13.7px;font-size:12.5px;line-height:16px;color:#8e8e93}
+.hm-wv{position:absolute;left:0;right:0;top:29.7px;font-size:15px;line-height:20px;font-weight:600;color:#fff}
+.hm-circles{position:absolute;left:18.6px;bottom:13.4px;display:flex;align-items:center}
+.hm-circles i{display:block;border-radius:50%}
+.hm-circles i:nth-child(1){width:48.3px;height:48.3px;background:#3170de}
+.hm-circles i:nth-child(2){width:46.2px;height:46.2px;background:#ed7c6f}
+.hm-circles i:nth-child(3){width:49.9px;height:49.9px;background:#d5ccc4}
+.hm-bars{position:absolute;left:0;right:0;bottom:14.6px;display:flex;justify-content:center;align-items:flex-end;gap:7px}
+.hm-bars i{display:block;width:29px;border-radius:5px}
+.hm-bars i:nth-child(1){background:#56a890}
+.hm-bars i:nth-child(2){background:#fff}
+.hm-disc{color:#3b8df5}
+.hm-plus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center}
+.hm-plus svg{width:13px;height:13px}
+.hm-disc-t{position:absolute;left:0;right:0;bottom:27px;font-size:13px;line-height:17px;font-weight:600}
+
+#tagSheet{position:fixed;inset:0;z-index:320;display:none;background:rgba(0,0,0,.55)}
+#tagSheet.open{display:block}
+.tag-panel{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#1c1c1e;border-radius:28px 28px 0 0;padding:20px 16px calc(22px + env(safe-area-inset-bottom,0px));color:#fff}
+.tag-panel h3{margin:0 0 16px;text-align:center;font-size:17px;font-weight:600}
+.tag-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tag-chip{border:0;border-radius:18px;padding:9px 16px;background:#2c2c2e;color:#fff;font-size:15px;font-family:inherit}
+.tag-chip.on{background:#0b2440;color:#3b8df5}
+.tag-custom{display:flex;gap:8px;margin-top:18px}
+.tag-custom input{flex:1;min-width:0;background:#2c2c2e;border:0;border-radius:14px;padding:12px 14px;color:#fff;font-size:16px;outline:none;font-family:inherit}
+.tag-custom button{border:0;border-radius:14px;padding:0 20px;background:#3298fa;color:#fff;font-size:16px;font-family:inherit}
+.tag-remove{display:block;margin:14px auto 0;border:0;background:none;color:#ff6b6b;font-size:15px;font-family:inherit}
 </style>
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./apple-touch-icon.png">
 </head>
-<body>
+<body class="home-mode">
 <div class="app">
   <header>
     <div class="brand"><button class="profile" aria-label="Open settings" onclick="showView('settings')"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3.2"/><path d="M5.7 19c.8-3.3 3.1-5 6.3-5s5.5 1.7 6.3 5"/></svg></button><div class="logo" id="headerLogo" title="Custom wallet logo">L</div><div class="brand-name" id="headerName" hidden>Wallet</div></div>
     <div class="header-tools"><button class="header-tool header-card-button" aria-label="Open accounts" title="Accounts" onclick="showView('accounts')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.2A1.7 1.7 0 0 1 5.2 5.5h13.6a1.7 1.7 0 0 1 1.7 1.7V9.6a2.4 2.4 0 0 0 0 4.8v2.4a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M7.5 10h4"/></svg></button><button class="header-tool" aria-label="Search transactions" onclick="showView('transactions')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></div>
   </header>
   <nav aria-label="Main navigation">
-    <button class="active" data-view="home" onclick="showView('home')"><span class="navico"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 8.5h-4a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-4M12 6.5v11"/></svg></span>Money</button>
+    <button class="active" data-view="home" onclick="showView('home')"><span class="navico"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 8.5h-4a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-4M12 6.5v11"/></svg></span>Home</button>
     <button data-view="accounts" onclick="showView('accounts')"><span class="navico"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="14.5" rx="2"/><path d="M2.5 9h19M15 12.5h6.5v5H15z"/><circle cx="18" cy="15" r=".6" fill="currentColor" stroke="none"/></svg></span>Accounts</button>
     <button data-view="payments" onclick="showView('payments')"><span class="navico"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 5.5A8.5 8.5 0 1 0 19 17"/><path d="M16 9h-5a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 7v12M17 12h6m-3-3 3 3-3 3"/></svg></span>Payments</button>
     <button data-view="products" onclick="showView('products')"><span class="navico"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h15l1 13h-17zM9 9V6a3 3 0 0 1 6 0v3"/></svg></span>Products</button>
     <button data-view="support" onclick="showView('support')"><span class="navico"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M7 15c.8-2.2 2.5-3 5-3s4.2.8 5 3M8 21h8M12 17v4"/></svg></span>Support</button>
   </nav>
   <main>
-    <section class="view active" id="home">
-      <div class="home-top"><button class="active" onclick="setAccountTab(this,'everyday')">Everyday</button><button onclick="setAccountTab(this,'savings')">Savings</button></div>
-      <div class="balance-wrap"><div class="balance-label" id="balanceLabel"><span id="balanceLabelText">Everyday Funds</span><svg class="info-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".8" fill="currentColor"/></svg></div><div class="balance" id="homeBalance">$12,450.00</div></div>
-      <div class="overview-grid">
-        <div class="overview-card" onclick="showView('accounts')"><div class="eyebrow">My Accounts</div><strong>View and<br>add accounts</strong><svg class="folder" preserveAspectRatio="none" viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="fgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f86f4"/><stop offset="1" stop-color="#1b4fd1"/></linearGradient></defs><path d="M54 30 L76 33 L70 76 L52 78Z" fill="#f2b3a6"/><path d="M52 30 L72 36 L65 77 L50 78Z" fill="#e58f82"/><rect x="24" y="2" width="38" height="40" rx="2" fill="#f3f1ee"/><rect x="31" y="0" width="16" height="5" rx="1.5" fill="#ee7a6c"/><path d="M33 17h18M33 23h18M33 29h12" stroke="#e5675a" stroke-width="3.2" stroke-linecap="round"/><rect x="12" y="28" width="26" height="6" rx="2" fill="#bfe0f5"/><rect x="26" y="32" width="26" height="5" rx="2" fill="#f4d96b"/><path d="M6 38 L22 34 H58 L66 42 L58 78 H14 Z" fill="url(#fgB)"/><path d="M6 38 L22 34 H58 L66 42 H12Z" fill="#6fa5f8" opacity=".55"/><text x="35" y="68" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34" font-weight="500" fill="#fff">$</text></svg></div>
-        <div class="overview-card"><div class="eyebrow">Spending (30 days)</div><strong id="spendingTotal">$0.00</strong><div class="spend-bubbles"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></div></div>
-        <div class="overview-card"><div class="eyebrow">Last 30 days</div><strong>Money In &amp; Out</strong><div class="bar-chart"><i></i><i></i></div></div>
-      </div>
-      <div class="upcoming"><svg viewBox="0 0 25 30" aria-hidden="true"><defs><radialGradient id="cbG" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfe6f6"/><stop offset="1" stop-color="#8fb9d8"/></radialGradient></defs><path d="M5 26h15l2 3H3z" fill="#d6dbe0"/><path d="M8 22h9l3 4H5z" fill="#aeb6be"/><circle cx="12.5" cy="12" r="11" fill="url(#cbG)"/><circle cx="9" cy="14" r="2" fill="#e3b04b"/><circle cx="15" cy="9.5" r="1.6" fill="#e9c35f"/><circle cx="14" cy="15.5" r="1.3" fill="#d9a23d"/><path d="M6.5 7.5a7 7 0 0 1 4-3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".9"/></svg><div><div class="label">Upcoming</div><div class="sub">Predicting Expenses...</div></div><strong id="upcomingTotal" hidden></strong></div>
-      <div class="tx-groups" id="homeTransactions"></div>
-    </section>
+    <section class="view active" id="home"><div class="hm-greet" id="hmGreet">Hello</div><button class="hm-amounts" onclick="showToast('All amounts are in AUD.')">Amounts Displayed <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".8" fill="currentColor"/></svg></button><div class="hm-h hm-h-first"><span>Favourites</span><button onclick="showView('settings')">Edit</button></div><div class="hm-card hm-fav"><button class="hm-row hm-fav-row" onclick="showView('accounts')"><span class="hm-ic"><svg width="28" height="18" viewBox="0 0 28 18" aria-hidden="true"><defs><linearGradient id="hmCardG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c69d6"/><stop offset="1" stop-color="#3f89f4"/></linearGradient></defs><rect width="28" height="18" rx="2.6" fill="url(#hmCardG)"/><rect x="3" y="5.2" width="5.2" height="3.6" rx=".9" fill="#a9bde0" opacity=".9"/><circle cx="22.5" cy="12.5" r="1" fill="#d5e4ff" opacity=".8"/></svg></span><span class="hm-body"><span class="hm-t"><span class="hm-title" id="hmFavName1">Everyday</span></span><span class="hm-amt" id="hmFavAmt1"></span></span></button><button class="hm-row hm-fav-row" onclick="showView('accounts')"><span class="hm-ic"><svg width="27" height="31" viewBox="0 0 27 31" aria-hidden="true"><defs><linearGradient id="hmSavG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f86f4"/><stop offset="1" stop-color="#1b4fd1"/></linearGradient></defs><rect x="10" y="1" width="14" height="9" rx="1.3" fill="#6fc7a0" transform="rotate(14 17 5)"/><rect x="11" y="3.5" width="12" height="7" rx="1" fill="#a8e2c5" transform="rotate(8 17 7)"/><path d="M1.5 13.5Q1.5 10 5 10H20Q23.5 10 23.5 13.5V27Q23.5 30 20.5 30H4.5Q1.5 30 1.5 27Z" fill="url(#hmSavG)"/><rect x="13" y="17.5" width="10.5" height="6" rx="1.6" fill="#173fae"/><rect x="15.5" y="19.8" width="5.5" height="1.5" rx=".7" fill="#86adff"/><circle cx="7" cy="23" r="1.2" fill="#cfe0ff"/></svg></span><span class="hm-body"><span class="hm-t"><span class="hm-title" id="hmFavName2">Flex Saver</span></span><span class="hm-amt" id="hmFavAmt2"></span></span></button></div><div class="hm-total"><div class="hm-total-l">Favourites total</div><div class="hm-total-v" id="hmFavTotal"></div></div><div class="hm-h"><span>Add-Ons</span><button onclick="showView('settings')">Edit</button></div><div class="hm-widgets"><button class="hm-w" onclick="showView('transactions')"><span class="hm-wl">Spending (30 days)</span><span class="hm-wv" id="spendingTotal">$0.00</span><span class="hm-circles"><i></i><i></i><i></i></span></button><button class="hm-w" onclick="showView('transactions')"><span class="hm-wl">Money In &amp; Out</span><span class="hm-wv hm-wv-lg">Last 30 days</span><span class="hm-bars"><i id="hmBarIn"></i><i id="hmBarOut"></i></span></button><button class="hm-w hm-disc" onclick="showView('products')"><span class="hm-plus"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></span><span class="hm-disc-t">Discover Add-Ons</span></button></div><div class="hm-h"><span>Recent transactions</span></div><div class="hm-card" id="homeTransactions"></div><span id="homeBalance" hidden></span><span id="balanceLabelText" hidden></span><strong id="upcomingTotal" hidden></strong></section>
 
     <section class="view" id="payments">
       <div class="payments-top"><h1>Payments</h1></div>
@@ -529,7 +589,7 @@ body.detail-mode main{padding-top:calc(max(8px,calc(env(safe-area-inset-top,0px)
       </div>
       <div class="panel">
         <h2>Account settings</h2><p>Manage your account balance.</p>
-        <div class="field"><label for="balanceEdit">Available balance (AUD)</label><input id="balanceEdit" type="number" min="0" step="0.01"></div><div class="field"><label for="accountNameEdit">Account name (shown as “From”)</label><input id="accountNameEdit" type="text" maxlength="40" placeholder="Everyday"></div><div class="field"><label for="accountNumberEdit">Account number (only last 3 digits are shown)</label><input id="accountNumberEdit" type="text" maxlength="24" placeholder="000 000 374"></div>
+        <div class="field"><label for="balanceEdit">Available balance (AUD)</label><input id="balanceEdit" type="number" min="0" step="0.01"></div><div class="field"><label for="accountNameEdit">Account name (shown as “From”)</label><input id="accountNameEdit" type="text" maxlength="40" placeholder="Everyday"></div><div class="field"><label for="accountNumberEdit">Account number (only last 3 digits are shown)</label><input id="accountNumberEdit" type="text" maxlength="24" placeholder="000 000 374"></div><div class="field"><label for="greetNameEdit">Name shown on home (“Hello, …”)</label><input id="greetNameEdit" type="text" maxlength="30" placeholder="Your name"></div><div class="field"><label for="savingsNameEdit">Second favourite account name</label><input id="savingsNameEdit" type="text" maxlength="30" placeholder="Flex Saver"></div><div class="field"><label for="savingsBalanceEdit">Second favourite balance (AUD)</label><input id="savingsBalanceEdit" type="number" min="0" step="0.01"></div>
         <div class="form-actions"><button class="primary" onclick="saveBalance()">Save account details</button></div>
       </div>
       <div class="panel">
@@ -537,10 +597,10 @@ body.detail-mode main{padding-top:calc(max(8px,calc(env(safe-area-inset-top,0px)
         <div class="form-actions"><button class="secondary" onclick="resetApp()">Reset all local data</button></div>
       </div>
     </section>
-<section class="view" id="transactiondetail"><div class="tx-detail-page"><div class="tx-detail-head"><button class="tx-roundbtn" aria-label="Back" onclick="showView(lastTxView)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button class="tx-roundbtn" aria-label="Share" onclick="shareTx(activeTxId)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M8.2 7.2 12 3.5l3.8 3.7"/><path d="M7.5 10.5H6.2A1.7 1.7 0 0 0 4.5 12.2v6.1a1.7 1.7 0 0 0 1.7 1.7h11.6a1.7 1.7 0 0 0 1.7-1.7v-6.1a1.7 1.7 0 0 0-1.7-1.7h-1.3"/></svg></button></div><div class="tx-detail-avatar" id="detailAvatar"></div><div class="tx-detail-amount" id="detailAmount"></div><div class="tx-detail-name" id="detailName"></div><div class="tx-detail-date" id="detailDate"></div><div class="tx-category" id="detailCategory"></div><button class="tx-tags" id="detailTagBtn" onclick="editTransaction(activeTxId)"></button><div class="tx-detail-location" id="detailLocation"></div><div class="tx-details-card" id="detailStd"><div class="tx-muted">From</div><div class="tx-value" id="detailCard"></div><div class="tx-muted">Acc:</div><div class="tx-value" id="detailFrom"></div><div class="tx-muted">Card used</div><div class="tx-value" id="detailCardUsed">**** 0031</div><div class="tx-muted">Transaction details</div><div class="tx-value" id="detailMemo"></div></div><div class="tx-details-card" id="detailPay" hidden></div><button class="tx-link" onclick="showView('support')">Something not right?</button><div class="flow-logo" id="detailBrand" hidden></div><button class="tx-link tx-link-big" id="viewContactBtn" hidden onclick="viewContact(activeTxId)">View Contact</button><button class="pay-again" id="payAgainBtn" hidden onclick="payAgain(activeTxId)">Pay again</button></div></section>
+<section class="view" id="transactiondetail"><div class="tx-detail-page"><div class="tx-detail-head"><button class="tx-roundbtn" aria-label="Back" onclick="showView(lastTxView)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button class="tx-roundbtn" aria-label="Share" onclick="shareTx(activeTxId)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M8.2 7.2 12 3.5l3.8 3.7"/><path d="M7.5 10.5H6.2A1.7 1.7 0 0 0 4.5 12.2v6.1a1.7 1.7 0 0 0 1.7 1.7h11.6a1.7 1.7 0 0 0 1.7-1.7v-6.1a1.7 1.7 0 0 0-1.7-1.7h-1.3"/></svg></button></div><div class="tx-detail-avatar" id="detailAvatar"></div><div class="tx-detail-amount" id="detailAmount"></div><div class="tx-detail-name" id="detailName"></div><div class="tx-detail-date" id="detailDate"></div><div class="tx-category" id="detailCategory"></div><button class="tx-tags" id="detailTagBtn" onclick="openTagSheet(activeTxId)"></button><div class="tx-detail-location" id="detailLocation"></div><div class="tx-details-card" id="detailStd"><div class="tx-muted">From</div><div class="tx-value" id="detailCard"></div><div class="tx-muted">Acc:</div><div class="tx-value" id="detailFrom"></div><div class="tx-muted">Card used</div><div class="tx-value" id="detailCardUsed">**** 0031</div><div class="tx-muted">Transaction details</div><div class="tx-value" id="detailMemo"></div></div><div class="tx-details-card" id="detailPay" hidden></div><button class="tx-link" onclick="showView('support')">Something not right?</button><div class="flow-logo" id="detailBrand" hidden></div><button class="tx-link tx-link-big" id="viewContactBtn" hidden onclick="viewContact(activeTxId)">View Contact</button><button class="pay-again" id="payAgainBtn" hidden onclick="payAgain(activeTxId)">Pay again</button></div></section>
   </main>
 </div>
-<div id="txEditorRoot"></div><div class="toast" id="toast" role="status"></div><div id="txMenuRoot"></div>
+<div id="txEditorRoot"></div><div class="toast" id="toast" role="status"></div><div id="txMenuRoot"></div><div id="tagSheet" onclick="if(event.target===this)closeTagSheet()"><div class="tag-panel"><h3>Add Tag</h3><div class="tag-grid" id="tagGrid"></div><div class="tag-custom"><input id="tagCustom" type="text" maxlength="20" placeholder="Custom tag" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomTag()}"><button onclick="addCustomTag()">Add</button></div><button class="tag-remove" id="tagRemove" onclick="pickTag('')" hidden>Remove tag</button></div></div>
 
 <script>
 const STORE='larp-wallet-v2';
@@ -550,7 +610,7 @@ const initial={name:'Wallet',logo:'',logoSize:42,balance:12450,transactions:[
   {id:3,title:'Online Shopping',detail:'Card purchase',date:new Date(Date.now()-172800000).toISOString(),amount:-129.99}
 ]};
 let data=loadData(), pendingLogo=data.logo;
-(function(){let ch=false;if(data.name==='LARP Wallet'){data.name='Wallet';ch=true}(data.transactions||[]).forEach(t=>{if(t.detail==='Simulated deposit'){t.detail='Deposit';ch=true}});if('simulationMessage' in data||'simulationColor' in data){delete data.simulationMessage;delete data.simulationColor;ch=true}if(ch)persist()})();
+(function(){let ch=false;if(data.name==='LARP Wallet'){data.name='Wallet';ch=true}if(data.greetName==='Alfie'){data.greetName='John';ch=true}(data.transactions||[]).forEach(t=>{if(t.detail==='Simulated deposit'){t.detail='Deposit';ch=true}});if('simulationMessage' in data||'simulationColor' in data){delete data.simulationMessage;delete data.simulationColor;ch=true}if(ch)persist()})();
 function loadData(){try{return {...initial,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch{return structuredClone(initial)}}
 function persist(){localStorage.setItem(STORE,JSON.stringify(data))}
 function money(n){return new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'}).format(n)}
@@ -578,8 +638,9 @@ function showView(id){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
  document.body.classList.toggle('flow-mode',payFlow.includes(id));
  document.body.classList.toggle('detail-mode',id==='transactiondetail');
+ document.body.classList.toggle('home-mode',id==='home');
  if(id==='settings'){
-  document.getElementById('balanceEdit').value=Number(data.balance).toFixed(2);document.getElementById('accountNameEdit').value=data.accountName||'Everyday';document.getElementById('accountNumberEdit').value=data.accountNumber||'000 087 374';
+  document.getElementById('balanceEdit').value=Number(data.balance).toFixed(2);document.getElementById('accountNameEdit').value=data.accountName||'Everyday';document.getElementById('accountNumberEdit').value=data.accountNumber||'000 087 374';document.getElementById('greetNameEdit').value=data.greetName??'John';document.getElementById('savingsNameEdit').value=data.savingsName||'Flex Saver';document.getElementById('savingsBalanceEdit').value=Number(data.savingsBalance||0).toFixed(2);
  }
  const mainEl=document.querySelector("main");if(mainEl)mainEl.scrollTop=0;window.scrollTo(0,0);
  render();
@@ -613,11 +674,11 @@ function dayLabel(d){const k=dayKey(d);if(k===dayKey(new Date()))return 'Today';
 function txGroups(list){if(!list.length)return '<div class="empty">No transactions yet.</div>';list=[...list].sort((a,b)=>new Date(b.date)-new Date(a.date));const groups=[];list.forEach(tx=>{const d=new Date(tx.date),k=dayKey(d);let g=groups.find(x=>x.k===k);if(!g||g.k!==k){g={k,d,items:[]};groups.push(g)}g.items.push(tx)});
  return groups.map(g=>{const inc=g.items.filter(t=>t.amount>0).reduce((a,t)=>a+t.amount,0),out=g.items.filter(t=>t.amount<0).reduce((a,t)=>a+Math.abs(t.amount),0);return '<div class="day-head"><span>'+dayLabel(g.d)+'</span><span class="day-totals">'+(inc?'<b class="in">+'+(Number.isInteger(inc)?'$'+inc:money(inc))+'</b>':'')+(out?'<b>'+money(out)+'</b>':'')+'</span></div><div class="transactions">'+g.items.map(txMarkup).join('')+'</div>'}).join('')}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){document.getElementById('homeBalance').textContent=money(data.balance);document.getElementById('accountsBalance').textContent=money(data.balance);document.getElementById('everydayBalance').textContent=money(data.balance);document.getElementById('accountGroupTitle').textContent=data.name;const outgoing=data.transactions.filter(t=>t.amount<0).reduce((a,t)=>a+Math.abs(t.amount),0);document.getElementById('spendingTotal').textContent=money(outgoing);document.getElementById('upcomingTotal').textContent=money(outgoing*.19);document.getElementById('homeTransactions').innerHTML=txGroups(data.transactions.slice(0,6));document.getElementById('allTransactions').innerHTML=txGroups(data.transactions);document.getElementById('headerName').textContent=data.name;document.title=data.name;const logoHTML=data.logo?`<img src="${data.logo}" alt="Custom wallet logo">`:escapeHTML((data.name||'L').charAt(0).toUpperCase());document.getElementById('headerLogo').innerHTML=data.logo?logoHTML:'';document.getElementById('logoPreview').innerHTML=logoHTML;document.getElementById('customName').value=data.name;document.documentElement.style.setProperty('--logo-size',(data.logoSize||42)+'px');document.getElementById('logoSize').value=data.logoSize||42;document.getElementById('logoSizeLabel').textContent=(data.logoSize||42)+' px';renderPaymentBrand()}
+function render(){renderHome();document.getElementById('homeBalance').textContent=money(data.balance);document.getElementById('accountsBalance').textContent=money(data.balance);document.getElementById('everydayBalance').textContent=money(data.balance);document.getElementById('accountGroupTitle').textContent=data.name;const outgoing=data.transactions.filter(t=>t.amount<0).reduce((a,t)=>a+Math.abs(t.amount),0);document.getElementById('upcomingTotal').textContent=money(outgoing*.19);document.getElementById('allTransactions').innerHTML=txGroups(data.transactions);document.getElementById('headerName').textContent=data.name;document.title=data.name;const logoHTML=data.logo?`<img src="${data.logo}" alt="Custom wallet logo">`:escapeHTML((data.name||'L').charAt(0).toUpperCase());document.getElementById('headerLogo').innerHTML=data.logo?logoHTML:'';document.getElementById('logoPreview').innerHTML=logoHTML;document.getElementById('customName').value=data.name;document.documentElement.style.setProperty('--logo-size',(data.logoSize||42)+'px');document.getElementById('logoSize').value=data.logoSize||42;document.getElementById('logoSizeLabel').textContent=(data.logoSize||42)+' px';renderPaymentBrand()}
 function uploadLogo(event){const file=event.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){showToast('Choose an image file.');return}if(file.size>3*1024*1024){showToast('Please choose an image under 3 MB.');return}const reader=new FileReader();reader.onload=()=>{pendingLogo=reader.result;document.getElementById('logoPreview').innerHTML=`<img src="${pendingLogo}" alt="Logo preview">`;showToast('Photo selected. Save changes to apply.')};reader.readAsDataURL(file)}
 function saveBranding(){const name=document.getElementById('customName').value.trim();if(!name){showToast('Enter a wallet name.');return}data.name=name;data.logo=pendingLogo;persist();render();showToast('Appearance saved.')}
 function resetLogo(){pendingLogo='';data.logo='';persist();render();showToast('Logo reset.')}
-function saveBalance(){const val=Number(document.getElementById('balanceEdit').value);if(!Number.isFinite(val)||val<0){showToast('Enter a valid balance.');return}data.balance=Math.round(val*100)/100;data.accountName=document.getElementById('accountNameEdit').value.trim()||'Everyday';data.accountNumber=document.getElementById('accountNumberEdit').value.trim()||'000 087 374';persist();render();showToast('Account details saved.')}
+function saveBalance(){const val=Number(document.getElementById('balanceEdit').value);if(!Number.isFinite(val)||val<0){showToast('Enter a valid balance.');return}data.balance=Math.round(val*100)/100;data.accountName=document.getElementById('accountNameEdit').value.trim()||'Everyday';data.accountNumber=document.getElementById('accountNumberEdit').value.trim()||'000 087 374';data.greetName=document.getElementById('greetNameEdit').value.trim();data.savingsName=document.getElementById('savingsNameEdit').value.trim()||'Flex Saver';{const sv=Number(document.getElementById('savingsBalanceEdit').value);data.savingsBalance=Number.isFinite(sv)&&sv>=0?Math.round(sv*100)/100:0}persist();render();showToast('Account details saved.')}
 function resetApp(){if(!confirm('Reset the wallet name, logo, balance and transaction history on this device?'))return;localStorage.removeItem(STORE);data=structuredClone(initial);pendingLogo='';render();showToast('Wallet reset.')}
 
 function setAccountTab(button,tab){document.querySelectorAll('.home-top button').forEach(b=>b.classList.toggle('active',b===button));document.getElementById('balanceLabelText').textContent=tab==='savings'?'Savings Funds':'Everyday Funds';document.getElementById('homeBalance').textContent=money(tab==='savings'?0:data.balance);}
@@ -762,6 +823,38 @@ window.addEventListener('pageshow',resetViewportScroll);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)resetViewportScroll()});
 
 document.addEventListener('animationend',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('view'))t.classList.remove('wallet-enter-up','wallet-enter-left','wallet-enter-right')});
+
+function hmIsTransfer(title){const names=[data.accountName,'Everyday',data.savingsName||'Flex Saver'].filter(Boolean).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return new RegExp('^(from|to)\\s+('+names.join('|')+')\\b','i').test(String(title||'').trim())}
+const HM_CARD='<svg width="22" height="14" viewBox="0 0 28 18" aria-hidden="true"><rect width="28" height="18" rx="2.6" fill="#2f78ea"/><rect x="3" y="5.2" width="5.2" height="3.6" rx=".9" fill="#a9bde0" opacity=".9"/></svg>';
+const HM_SAVER='<svg width="20" height="23" viewBox="0 0 27 31" aria-hidden="true"><rect x="10" y="1" width="14" height="9" rx="1.3" fill="#6fc7a0" transform="rotate(14 17 5)"/><path d="M1.5 13.5Q1.5 10 5 10H20Q23.5 10 23.5 13.5V27Q23.5 30 20.5 30H4.5Q1.5 30 1.5 27Z" fill="#2a63df"/><rect x="13" y="17.5" width="10.5" height="6" rx="1.6" fill="#173fae"/></svg>';
+function renderHome(){const g=document.getElementById('hmGreet');if(!g)return;
+ const nm=(data.greetName??'John').trim();g.textContent=nm?'Hello, '+nm:'Hello';
+ const sName=data.savingsName||'Flex Saver',sBal=Number(data.savingsBalance)||0,bal=Number(data.balance)||0;
+ document.getElementById('hmFavName1').textContent=data.accountName||'Everyday';document.getElementById('hmFavAmt1').textContent=money(bal);
+ document.getElementById('hmFavName2').textContent=sName;document.getElementById('hmFavAmt2').textContent=money(sBal);
+ document.getElementById('hmFavTotal').textContent=money(bal+sBal);
+ const cut=Date.now()-30*864e5;let out=0,inn=0;data.transactions.forEach(t=>{if(new Date(t.date).getTime()>=cut){if(t.amount<0)out+=Math.abs(t.amount);else inn+=t.amount}});
+ document.getElementById('spendingTotal').textContent=money(out);
+ const mx=Math.max(out,inn),hi=document.getElementById('hmBarIn'),ho=document.getElementById('hmBarOut');
+ const h=v=>mx>0?Math.max(8,Math.round(v/mx*99)):0;hi.style.height=(mx>0?h(inn):99)+'px';ho.style.height=(mx>0?h(out):80)+'px';
+ const rows=data.transactions.slice(0,5).map(tx=>{const info=payInfo(tx);const title=info?'To '+info.name:tx.title;const xfer=hmIsTransfer(tx.title);
+  const cat=tx.category&&tx.category!=='Other'?tx.category:'';const incoming=tx.amount>0;
+  const ini=initials(String(info?info.name:tx.title).split('(')[0].trim()||tx.title);
+  const icon=xfer?'<span class="hm-xfer"><span class="hm-xa">'+HM_SAVER+'</span><span class="hm-xb">'+HM_CARD+'</span></span>':'<span class="hm-av'+(ini.length>2?' sm':'')+'">'+escapeHTML(ini)+'</span>';
+  const cls=xfer?(incoming?'hm-xin':'hm-xout'):(incoming?'hm-in':'');
+  return '<button class="hm-row'+(cat?' two':'')+'" onclick="openTransactionDetail('+tx.id+')"><span class="hm-ic">'+icon+'</span><span class="hm-body"><span class="hm-t"><span class="hm-title">'+escapeHTML(title)+'</span>'+(cat?'<span class="hm-sub">'+escapeHTML(cat)+'</span>':'')+'</span><span class="hm-amt '+cls+'">'+(incoming?'+':'')+money(Math.abs(tx.amount))+'</span></span></button>'}).join('');
+ document.getElementById('homeTransactions').innerHTML=rows+'<button class="hm-viewall" onclick="showView(\'transactions\')">View all</button>'}
+
+(function(){const m=document.querySelector('main');if(m)m.addEventListener('scroll',()=>document.body.classList.toggle('hm-scrolled',m.scrollTop>2),{passive:true})})();
+
+const TAG_LIST=['Shopping','Travel','Food','Groceries','Bills','Entertainment','Transport','Fuel','Health','Gifts','Family','Rent','Savings'];
+let tagTxId=null;
+function openTagSheet(id){const tx=data.transactions.find(t=>String(t.id)===String(id));if(!tx)return;tagTxId=id;
+ document.getElementById('tagGrid').innerHTML=TAG_LIST.map((t,i)=>'<button class="tag-chip'+(tx.tag===t?' on':'')+'" onclick="pickTag(TAG_LIST['+i+'])">'+t+'</button>').join('');
+ document.getElementById('tagCustom').value='';document.getElementById('tagRemove').hidden=!tx.tag;document.getElementById('tagSheet').classList.add('open')}
+function closeTagSheet(){document.getElementById('tagSheet').classList.remove('open');const c=document.getElementById('tagCustom');if(c)c.blur()}
+function pickTag(tag){const tx=data.transactions.find(t=>String(t.id)===String(tagTxId));if(!tx)return;if(tag)tx.tag=tag;else delete tx.tag;persist();closeTagSheet();render();openTransactionDetail(tagTxId);showToast(tag?'Tag added.':'Tag removed.')}
+function addCustomTag(){const v=document.getElementById('tagCustom').value.trim();if(!v){showToast('Type a tag name.');return}pickTag(v.charAt(0).toUpperCase()+v.slice(1))}
 </script>
 <script>document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});</script></body>
 </html>
