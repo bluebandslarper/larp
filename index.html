@@ -419,7 +419,7 @@ body.detail-mode main{padding-top:calc(max(8px,calc(env(safe-area-inset-top,0px)
 .np-sheet,.amt-sheet{top:calc(max(8px,calc(env(safe-area-inset-top,0px) - 4px)) + 16px)}
 
 /* ===== NEW HOME (matches reference) ===== */
-:root{--sat:env(safe-area-inset-top,0px);--hb:max(10px,calc(var(--sat) - 4px))}
+:root{--sat:env(safe-area-inset-top,0px);--hb:calc(max(10px,calc(var(--sat) - 4px)) + 16px)}
 body.home-mode .app{background:linear-gradient(180deg,#316fdc 0px,#2c65c8 18px,#2659b1 37px,#1e4b93 61px,#16386e 92px,#0d254a 122px,#071a34 153px,#041223 184px,#020911 214px,#000 245px) top left/100% 250px no-repeat,#000!important}
 body.home-mode header,body.home-mode main{background:transparent!important}
 body.home-mode header{position:absolute;top:0;left:0;right:0;z-index:20;height:calc(var(--hb) + 50px);padding-top:var(--hb)!important;padding-bottom:0!important;align-items:start;background:transparent!important}
