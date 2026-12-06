@@ -11,7 +11,7 @@
   <title>Wallet</title>
   <style>
     :root{--navy:#173b56;--blue:#1676d2;--pale:#eaf3fb;--ink:#161b22;--muted:#858b95;--line:#eceef2;--bg:#f2f3f8;--green:#169b82;--red:#c34d4d;--logo-size:42px}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif}
     button,input,select{font:inherit} button{cursor:pointer}
     .app{max-width:520px;margin:auto;min-height:100vh;background:#f2f3f8;box-shadow:0 0 35px #17354a0b;position:relative;padding-bottom:84px}
     header{background:#f2f3f8;color:var(--ink);padding:18px 20px 4px;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;align-items:center;row-gap:3px;column-gap:10px}
@@ -419,7 +419,7 @@ body.detail-mode main{padding-top:calc(max(8px,calc(env(safe-area-inset-top,0px)
 .np-sheet,.amt-sheet{top:calc(max(8px,calc(env(safe-area-inset-top,0px) - 4px)) + 16px)}
 
 /* ===== NEW HOME (matches reference) ===== */
-:root{--sat:env(safe-area-inset-top,0px);--hb:calc(max(10px,calc(var(--sat) - 4px)) + 16px)}
+:root{--sat:env(safe-area-inset-top,0px);--hb:calc(max(10px,calc(var(--sat) - 4px)) + 22px)}
 body.home-mode .app{background:linear-gradient(180deg,#316fdc 0px,#2c65c8 18px,#2659b1 37px,#1e4b93 61px,#16386e 92px,#0d254a 122px,#071a34 153px,#041223 184px,#020911 214px,#000 245px) top left/100% 250px no-repeat,#000!important}
 body.home-mode header,body.home-mode main{background:transparent!important}
 body.home-mode header{position:absolute;top:0;left:0;right:0;z-index:20;height:calc(var(--hb) + 50px);padding-top:var(--hb)!important;padding-bottom:0!important;align-items:start;background:transparent!important}
@@ -487,6 +487,25 @@ body.home-mode main{padding:calc(var(--hb) + 84px) 15px calc(96px + env(safe-are
 .tag-custom input{flex:1;min-width:0;background:#2c2c2e;border:0;border-radius:14px;padding:12px 14px;color:#fff;font-size:16px;outline:none;font-family:inherit}
 .tag-custom button{border:0;border-radius:14px;padding:0 20px;background:#3298fa;color:#fff;font-size:16px;font-family:inherit}
 .tag-remove{display:block;margin:14px auto 0;border:0;background:none;color:#ff6b6b;font-size:15px;font-family:inherit}
+
+/* ===== exact Display-P3 colours from the reference screenshots + home tweaks ===== */
+:root{--hm-blue:#5396f7;--hm-avbg:#677680;--hm-avtx:#ccebfa;--hm-c1:#3170de;--hm-c2:#ed7c6f;--hm-c3:#d5ccc4;--hm-green:#56a88f}
+@supports (color:color(display-p3 0 0 0)){
+:root{--hm-blue:color(display-p3 0.3255 0.5882 0.9686);--hm-avbg:color(display-p3 0.4039 0.4627 0.4902);--hm-avtx:color(display-p3 0.8000 0.9216 0.9804);--hm-c1:color(display-p3 0.1922 0.4392 0.8706);--hm-c2:color(display-p3 0.9294 0.4863 0.4353);--hm-c3:color(display-p3 0.8353 0.8000 0.7686);--hm-green:color(display-p3 0.3373 0.6588 0.5608)}
+body.home-mode .app{background:linear-gradient(180deg,color(display-p3 0.1961 0.4392 0.8667) 0px,color(display-p3 0.1804 0.4157 0.8235) 10px,color(display-p3 0.1686 0.3922 0.7765) 20px,color(display-p3 0.1569 0.3647 0.7294) 30px,color(display-p3 0.1451 0.3412 0.6824) 40px,color(display-p3 0.1216 0.2980 0.5843) 60px,color(display-p3 0.1020 0.2471 0.4902) 80px,color(display-p3 0.0824 0.2118 0.4196) 95px,color(display-p3 0.0667 0.1765 0.3490) 110px,color(display-p3 0.0471 0.1412 0.2784) 125px,color(display-p3 0.0353 0.1176 0.2353) 140px,color(display-p3 0.0235 0.0941 0.1882) 160px,color(display-p3 0.0196 0.0745 0.1412) 180px,color(display-p3 0.0118 0.0510 0.0980) 200px,color(display-p3 0.0078 0.0275 0.0549) 220px,color(display-p3 0.0000 0.0000 0.0000) 245px) top left/100% 250px no-repeat,#000!important}
+body.home-mode.hm-scrolled header{background:linear-gradient(180deg,color(display-p3 0.1765 0.4157 0.8588 / 0.7),color(display-p3 0.1098 0.2745 0.5451 / 0.7))!important}
+}
+.hm-h button,.hm-viewall,.hm-disc,.hm-amt.hm-xout{color:var(--hm-blue)}
+.hm-amt.hm-xin{color:var(--hm-blue);background:rgba(83,150,247,.07);padding:0 4px;line-height:18px;margin-right:-4px}
+.hm-amt.hm-in{padding:0 4px;line-height:18px;margin-right:-4px}
+.hm-av{background:var(--hm-avbg);color:var(--hm-avtx);font-size:15px}
+.hm-av.sm{font-size:12px}
+.hm-sub{margin-top:2px}
+.hm-circles i:nth-child(1){background:var(--hm-c1)}
+.hm-circles i:nth-child(2){background:var(--hm-c2)}
+.hm-circles i:nth-child(3){background:var(--hm-c3)}
+.hm-bars i:nth-child(1){background:var(--hm-green)}
+.hm-row.two .hm-body{align-items:flex-start;padding-top:12.5px;box-sizing:border-box}
 </style>
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./apple-touch-icon.png">
