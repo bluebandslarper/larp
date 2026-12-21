@@ -764,6 +764,7 @@ function saveTransactionEdit(e,id){
  try{
   const previous=Number(tx.amount)||0;
   Object.assign(tx,{title,amount:Math.round(n*100)/100,date:dt.toISOString(),location:get('txEditLocation').trim(),category:get('txEditCategory'),tag:get('txEditTag').trim(),card:get('txEditCard').trim(),detail:get('txEditDetail').trim()});
+  if(tx.payid||tx.payName)tx.payName=title;
   data.balance=Math.round((Number(data.balance)+tx.amount-previous)*100)/100;
   persist();
   render();
@@ -772,6 +773,7 @@ function saveTransactionEdit(e,id){
     openTransactionDetail(id);
   }
   showToast('Transaction saved.');
+  notifyPayment(tx);
  }catch(err){
   data=before;
   if(error)error.textContent='Unable to save: '+(err?.message||'Please try again.');
@@ -786,7 +788,7 @@ function deleteTransaction(id){
  catch(err){data=before;showToast('Unable to delete transaction.');return;}
  closeTxMenu();render();showToast('Transaction deleted.');
 }
-function duplicateTransaction(id){const tx=data.transactions.find(t=>String(t.id)===String(id));if(!tx)return;const copy={...tx,id:Date.now(),title:tx.title+' (copy)',date:new Date().toISOString()};data.transactions.unshift(copy);data.balance=Math.round((data.balance+copy.amount)*100)/100;persist();render();closeTxMenu();showToast('Transaction duplicated.')}
+function duplicateTransaction(id){const tx=data.transactions.find(t=>String(t.id)===String(id));if(!tx)return;const copy={...tx,id:Date.now(),title:tx.title+' (copy)',date:new Date().toISOString()};data.transactions.unshift(copy);data.balance=Math.round((data.balance+copy.amount)*100)/100;persist();render();closeTxMenu();showToast('Transaction duplicated.');notifyPayment(copy)}
 function attachLongPress(){document.querySelectorAll('.tx').forEach(el=>{
  let startX=0,startY=0;
  el.addEventListener('pointerdown',e=>{
@@ -893,7 +895,7 @@ async function showAppNotification(title,body,tag){
  try{if(notifSupported()&&Notification.permission==='granted'){new Notification(title,{body,tag});return true}}catch(e){}
  return false}
 function notifyPayment(tx){if(!tx||!notifSupported()||data.notify===false)return;
- const app=data.name||'Wallet',info=payInfo(tx),who=String(info?info.name:(tx.payName||tx.title||'')).replace(/^(from|to)\s+/i,''),amt=money(Math.abs(tx.amount));
+ const app=data.name||'Wallet',info=payInfo(tx),who=String(info?info.name:(tx.payName||tx.title||'')).replace(/^(from|to)\s+/i,'').replace(/\s*\(copy\)$/i,''),amt=money(Math.abs(tx.amount));
  const body=tx.amount<0?'Payment of '+amt+' to '+who:amt+' received from '+who;
  const go=async()=>{if(!await showAppNotification(app,body,'pay-'+tx.id))showToast(app+': '+body)};
  if(Notification.permission==='default'){Notification.requestPermission().then(p=>{if(p==='granted'){data.notify=true;persist();go()}}).catch(()=>{})}
